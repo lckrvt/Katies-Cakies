@@ -1,0 +1,418 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Katie's Cakes&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">body{</span></p>
+<p class="p1"><span class="s1">    font-family:Arial,sans-serif;</span></p>
+<p class="p1"><span class="s1">    background:linear-gradient(#ffdff0,#fff8d8);</span></p>
+<p class="p1"><span class="s1">    text-align:center;</span></p>
+<p class="p1"><span class="s1">    margin:0;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">h1{</span></p>
+<p class="p1"><span class="s1">    background:#ff8fc7;</span></p>
+<p class="p1"><span class="s1">    color:white;</span></p>
+<p class="p1"><span class="s1">    margin:0;</span></p>
+<p class="p1"><span class="s1">    padding:15px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">#game{</span></p>
+<p class="p1"><span class="s1">    max-width:900px;</span></p>
+<p class="p1"><span class="s1">    margin:auto;</span></p>
+<p class="p1"><span class="s1">    padding:20px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.section{</span></p>
+<p class="p1"><span class="s1">    background:white;</span></p>
+<p class="p1"><span class="s1">    border-radius:15px;</span></p>
+<p class="p1"><span class="s1">    padding:15px;</span></p>
+<p class="p1"><span class="s1">    margin:15px;</span></p>
+<p class="p1"><span class="s1">    box-shadow:0 2px 8px rgba(0,0,0,.2);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">button{</span></p>
+<p class="p1"><span class="s1">    padding:10px 15px;</span></p>
+<p class="p1"><span class="s1">    margin:5px;</span></p>
+<p class="p1"><span class="s1">    border:none;</span></p>
+<p class="p1"><span class="s1">    border-radius:10px;</span></p>
+<p class="p1"><span class="s1">    cursor:pointer;</span></p>
+<p class="p1"><span class="s1">    font-weight:bold;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">button:hover{</span></p>
+<p class="p1"><span class="s1">    transform:scale(1.05);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">#cake{</span></p>
+<p class="p1"><span class="s1">    width:220px;</span></p>
+<p class="p1"><span class="s1">    height:150px;</span></p>
+<p class="p1"><span class="s1">    margin:20px auto;</span></p>
+<p class="p1"><span class="s1">    position:relative;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.cake-base{</span></p>
+<p class="p1"><span class="s1">    width:180px;</span></p>
+<p class="p1"><span class="s1">    height:90px;</span></p>
+<p class="p1"><span class="s1">    background:#d6a76a;</span></p>
+<p class="p1"><span class="s1">    border-radius:15px;</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    bottom:0;</span></p>
+<p class="p1"><span class="s1">    left:20px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.cake-cream{</span></p>
+<p class="p1"><span class="s1">    width:190px;</span></p>
+<p class="p1"><span class="s1">    height:50px;</span></p>
+<p class="p1"><span class="s1">    background:white;</span></p>
+<p class="p1"><span class="s1">    border-radius:50% 50% 20px 20px;</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    top:25px;</span></p>
+<p class="p1"><span class="s1">    left:15px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.sprinkles{</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    inset:0;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.sprinkle{</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    width:8px;</span></p>
+<p class="p1"><span class="s1">    height:4px;</span></p>
+<p class="p1"><span class="s1">    border-radius:3px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.box{</span></p>
+<p class="p1"><span class="s1">    border:4px solid #c48a4a;</span></p>
+<p class="p1"><span class="s1">    background:#fff8dc;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* Cute Frog Clipart */</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.frog{</span></p>
+<p class="p1"><span class="s1">    width:120px;</span></p>
+<p class="p1"><span class="s1">    height:120px;</span></p>
+<p class="p1"><span class="s1">    margin:auto;</span></p>
+<p class="p1"><span class="s1">    position:relative;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.head{</span></p>
+<p class="p1"><span class="s1">    width:100px;</span></p>
+<p class="p1"><span class="s1">    height:90px;</span></p>
+<p class="p1"><span class="s1">    background:#67d66f;</span></p>
+<p class="p1"><span class="s1">    border-radius:50%;</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    left:10px;</span></p>
+<p class="p1"><span class="s1">    top:15px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.eye{</span></p>
+<p class="p1"><span class="s1">    width:28px;</span></p>
+<p class="p1"><span class="s1">    height:28px;</span></p>
+<p class="p1"><span class="s1">    background:#67d66f;</span></p>
+<p class="p1"><span class="s1">    border-radius:50%;</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    top:-8px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.eye.left{left:18px;}</span></p>
+<p class="p1"><span class="s1">.eye.right{right:18px;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.pupil{</span></p>
+<p class="p1"><span class="s1">    width:12px;</span></p>
+<p class="p1"><span class="s1">    height:12px;</span></p>
+<p class="p1"><span class="s1">    background:black;</span></p>
+<p class="p1"><span class="s1">    border-radius:50%;</span></p>
+<p class="p1"><span class="s1">    margin:8px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.smile{</span></p>
+<p class="p1"><span class="s1">    width:35px;</span></p>
+<p class="p1"><span class="s1">    height:18px;</span></p>
+<p class="p1"><span class="s1">    border-bottom:4px solid black;</span></p>
+<p class="p1"><span class="s1">    border-radius:0 0 50px 50px;</span></p>
+<p class="p1"><span class="s1">    position:absolute;</span></p>
+<p class="p1"><span class="s1">    bottom:18px;</span></p>
+<p class="p1"><span class="s1">    left:32px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">.star{</span></p>
+<p class="p1"><span class="s1">    color:gold;</span></p>
+<p class="p1"><span class="s1">    font-size:30px;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;h1&gt;🐸 Katie's Cakes 🐸&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div id="game"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="frog"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="head"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="eye left"&gt;&lt;div class="pupil"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="eye right"&gt;&lt;div class="pupil"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="smile"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Katie the Frog Baker&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;p id="customerOrder"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Ingredients&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="collect('flour')"&gt;Flour&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="collect('eggs')"&gt;Eggs&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="collect('milk')"&gt;Milk&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;p id="ingredientsText"&gt;</span></p>
+<p class="p1"><span class="s1">        Flour: ❌ | Eggs: ❌ | Milk: ❌</span></p>
+<p class="p1"><span class="s1">    &lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Bake Cake&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="bakeCake()"&gt;Put in Oven&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;p id="ovenText"&gt;Cake not baked yet.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Decorate&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;button style="background:red;color:white" onclick="decorate('red')"&gt;Red&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:orange" onclick="decorate('orange')"&gt;Orange&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:yellow" onclick="decorate('yellow')"&gt;Yellow&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:green;color:white" onclick="decorate('green')"&gt;Green&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:blue;color:white" onclick="decorate('blue')"&gt;Blue&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:purple;color:white" onclick="decorate('purple')"&gt;Purple&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:pink" onclick="decorate('pink')"&gt;Pink&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button style="background:aqua" onclick="decorate('aqua')"&gt;Aqua&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;br&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="addSprinkles()"&gt;Add Sprinkles&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;div id="cake"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="cake-cream" id="cream"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="cake-base"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="sprinkles" id="sprinkles"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Pack Cake&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;button onclick="packCake()"&gt;Pack into Katie's Cakes Box&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h2&gt;Customer Review&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div id="review"&gt;Finish a cake!&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">let ingredients={</span></p>
+<p class="p1"><span class="s1">    flour:false,</span></p>
+<p class="p1"><span class="s1">    eggs:false,</span></p>
+<p class="p1"><span class="s1">    milk:false</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let baked=false;</span></p>
+<p class="p1"><span class="s1">let chosenColour="white";</span></p>
+<p class="p1"><span class="s1">let packed=false;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const colours=[</span></p>
+<p class="p1"><span class="s1">"red","orange","yellow","green",</span></p>
+<p class="p1"><span class="s1">"blue","purple","pink","aqua"</span></p>
+<p class="p1"><span class="s1">];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let desiredColour="";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function newOrder(){</span></p>
+<p class="p1"><span class="s1">    desiredColour=</span></p>
+<p class="p1"><span class="s1">        colours[Math.floor(Math.random()*colours.length)];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    document.getElementById("customerOrder").innerHTML=</span></p>
+<p class="p1"><span class="s1">    "Customer: 'I'd like a &lt;b&gt;"+desiredColour+</span></p>
+<p class="p1"><span class="s1">    "&lt;/b&gt; cream cake please!'";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">newOrder();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function updateIngredients(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("ingredientsText").innerHTML=</span></p>
+<p class="p1"><span class="s1">`Flour: ${ingredients.flour?"✅":"❌"} |</span></p>
+<p class="p1"><span class="s1"> Eggs: ${ingredients.eggs?"✅":"❌"} |</span></p>
+<p class="p1"><span class="s1"> Milk: ${ingredients.milk?"✅":"❌"}`;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function collect(item){</span></p>
+<p class="p1"><span class="s1">    ingredients[item]=true;</span></p>
+<p class="p1"><span class="s1">    updateIngredients();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function bakeCake(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">if(!ingredients.flour ||</span></p>
+<p class="p1"><span class="s1">   !ingredients.eggs ||</span></p>
+<p class="p1"><span class="s1">   !ingredients.milk){</span></p>
+<p class="p1"><span class="s1">   alert("Katie needs flour, eggs and milk first!");</span></p>
+<p class="p1"><span class="s1">   return;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("ovenText").innerHTML=</span></p>
+<p class="p1"><span class="s1">"⏳ Baking for 3 seconds...";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">setTimeout(()=&gt;{</span></p>
+<p class="p1"><span class="s1">    baked=true;</span></p>
+<p class="p1"><span class="s1">    document.getElementById("ovenText").innerHTML=</span></p>
+<p class="p1"><span class="s1">    "✅ Cake baked perfectly!";</span></p>
+<p class="p1"><span class="s1">},3000);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function decorate(colour){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">if(!baked){</span></p>
+<p class="p1"><span class="s1">    alert("Bake the cake first!");</span></p>
+<p class="p1"><span class="s1">    return;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">chosenColour=colour;</span></p>
+<p class="p1"><span class="s1">document.getElementById("cream").style.background=</span></p>
+<p class="p1"><span class="s1">colour;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function addSprinkles(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">if(!baked) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const area=document.getElementById("sprinkles");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">for(let i=0;i&lt;25;i++){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const s=document.createElement("div");</span></p>
+<p class="p1"><span class="s1">s.className="sprinkle";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">s.style.left=</span></p>
+<p class="p1"><span class="s1">(Math.random()*170+20)+"px";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">s.style.top=</span></p>
+<p class="p1"><span class="s1">(Math.random()*60+25)+"px";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const colours=</span></p>
+<p class="p1"><span class="s1">["red","yellow","blue",</span></p>
+<p class="p1"><span class="s1">"green","purple","pink"];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">s.style.background=</span></p>
+<p class="p1"><span class="s1">colours[Math.floor(Math.random()*colours.length)];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">s.style.transform=</span></p>
+<p class="p1"><span class="s1">"rotate("+(Math.random()*180)+"deg)";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">area.appendChild(s);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function packCake(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">if(!baked){</span></p>
+<p class="p1"><span class="s1">    alert("Bake the cake first!");</span></p>
+<p class="p1"><span class="s1">    return;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">packed=true;</span></p>
+<p class="p1"><span class="s1">document.getElementById("cake").classList.add("box");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">scoreCake();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function scoreCake(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let score=1;</span></p>
+<p class="p1"><span class="s1">let feedback="";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">if(chosenColour===desiredColour){</span></p>
+<p class="p1"><span class="s1">    score=5;</span></p>
+<p class="p1"><span class="s1">    feedback=</span></p>
+<p class="p1"><span class="s1">    "Perfect! This is exactly what I ordered!";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">else{</span></p>
+<p class="p1"><span class="s1">    score=</span></p>
+<p class="p1"><span class="s1">    Math.floor(Math.random()*3)+2;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    feedback=</span></p>
+<p class="p1"><span class="s1">    "Tasty, but I asked for "+</span></p>
+<p class="p1"><span class="s1">    desiredColour+" cream.";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let stars="";</span></p>
+<p class="p1"><span class="s1">for(let i=0;i&lt;score;i++){</span></p>
+<p class="p1"><span class="s1">    stars+="⭐";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("review").innerHTML=</span></p>
+<p class="p1"><span class="s1">`</span></p>
+<p class="p1"><span class="s1">&lt;h3&gt;${stars}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">&lt;p&gt;&lt;b&gt;${score}/5 Stars&lt;/b&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;p&gt;${feedback}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">&lt;button onclick="nextCustomer()"&gt;Next Customer&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">`;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function nextCustomer(){</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">ingredients={</span></p>
+<p class="p1"><span class="s1">flour:false,</span></p>
+<p class="p1"><span class="s1">eggs:false,</span></p>
+<p class="p1"><span class="s1">milk:false</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">baked=false;</span></p>
+<p class="p1"><span class="s1">packed=false;</span></p>
+<p class="p1"><span class="s1">chosenColour="white";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("cream").style.background=</span></p>
+<p class="p1"><span class="s1">"white";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("sprinkles").innerHTML="";</span></p>
+<p class="p1"><span class="s1">document.getElementById("cake").classList.remove("box");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("ovenText").innerHTML=</span></p>
+<p class="p1"><span class="s1">"Cake not baked yet.";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">updateIngredients();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">document.getElementById("review").innerHTML=</span></p>
+<p class="p1"><span class="s1">"Waiting for customer review...";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">newOrder();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
