@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katie's Cakes</title>
+<style>
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(#ffdff0,#fff8d8);
+ text-align:center;
+ margin:0;
+}
+h1{
+ background:#ff8fc7;
+ color:white;
+ margin:0;
+ padding:15px;
+}
+#game{
+ max-width:900px;
+ margin:auto;
+ padding:20px;
+}
+.section{
+ background:white;
+ border-radius:15px;
+ padding:15px;
+ margin:15px;
+ box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+button{
+ padding:10px 15px;
+ margin:5px;
+ border:none;
+ border-radius:10px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{
+ transform:scale(1.05);
+}
+#cake{
+ width:220px;
+ height:150px;
+ margin:20px auto;
+ position:relative;
+}
+.cake-base{
+ width:180px;
+ height:90px;
+ background:#d6a76a;
+ border-radius:15px;
+ position:absolute;
+ bottom:0;
+ left:20px;
+}
+.cake-cream{
+ width:190px;
+ height:50px;
+ background:white;
+ border-radius:50% 50% 20px 20px;
+ position:absolute;
+ top:25px;
+ left:15px;
+}
+.sprinkles{
+ position:absolute;
+ inset:0;
+}
+.sprinkle{
+ position:absolute;
+ width:8px;
+ height:4px;
+ border-radius:3px;
+}
+.box{
+ border:4px solid #c48a4a;
+ background:#fff8dc;
+}
+/* Cute Frog Clipart */
+.frog{
+ width:120px;
+ height:120px;
+ margin:auto;
+ position:relative;
+}
+.head{
+ width:100px;
+ height:90px;
+ background:#67d66f;
+ border-radius:50%;
+ position:absolute;
+ left:10px;
+ top:15px;
+}
+.eye{
+ width:28px;
+ height:28px;
+ background:#67d66f;
+ border-radius:50%;
+ position:absolute;
+ top:-8px;
+}
+.eye.left{left:18px;}
+.eye.right{right:18px;}
+.pupil{
+ width:12px;
+ height:12px;
+ background:black;
+ border-radius:50%;
+ margin:8px;
+}
+.smile{
+ width:35px;
+ height:18px;
+ border-bottom:4px solid black;
+ border-radius:0 0 50px 50px;
+ position:absolute;
+ bottom:18px;
+ left:32px;
+}
+.star{
+ color:gold;
+ font-size:30px;
+}
+</style>
+</head>
+<body>
+
+<h1>🐸 Katie's Cakes 🐸</h1>
+
+<div id="game">
+
+<div class="section">
+ <div class="frog">
+ <div class="head">
+ <div class="eye left"><div class="pupil"></div></div>
+ <div class="eye right"><div class="pupil"></div></div>
+ <div class="smile"></div>
+ </div>
+ </div>
+
+ <h2>Katie the Frog Baker</h2>
+ <p id="customerOrder"></p>
+</div>
+
+<div class="section">
+ <h2>Ingredients</h2>
+ <button onclick="collect('flour')">Flour</button>
+ <button onclick="collect('eggs')">Eggs</button>
+ <button onclick="collect('milk')">Milk</button>
+
+ <p id="ingredientsText">
+ Flour: ❌ | Eggs: ❌ | Milk: ❌
+ </p>
+</div>
+
+<div class="section">
+ <h2>Bake Cake</h2>
+ <button onclick="bakeCake()">Put in Oven</button>
+ <p id="ovenText">Cake not baked yet.</p>
+</div>
+
+<div class="section">
+ <h2>Decorate</h2>
+
+ <button style="background:red;color:white" onclick="decorate('red')">Red</button>
+ <button style="background:orange" onclick="decorate('orange')">Orange</button>
+ <button style="background:yellow" onclick="decorate('yellow')">Yellow</button>
+ <button style="background:green;color:white" onclick="decorate('green')">Green</button>
+ <button style="background:blue;color:white" onclick="decorate('blue')">Blue</button>
+ <button style="background:purple;color:white" onclick="decorate('purple')">Purple</button>
+ <button style="background:pink" onclick="decorate('pink')">Pink</button>
+ <button style="background:aqua" onclick="decorate('aqua')">Aqua</button>
+
+ <br>
+ <button onclick="addSprinkles()">Add Sprinkles</button>
+
+ <div id="cake">
+ <div class="cake-cream" id="cream"></div>
+ <div class="cake-base"></div>
+ <div class="sprinkles" id="sprinkles"></div>
+ </div>
+</div>
+
+<div class="section">
+ <h2>Pack Cake</h2>
+ <button onclick="packCake()">Pack into Katie's Cakes Box</button>
+</div>
+
+<div class="section">
+ <h2>Customer Review</h2>
+ <div id="review">Finish a cake!</div>
+</div>
+</div>
+
+<script>
+let ingredients={
+ flour:false,
+ eggs:false,
+ milk:false
+};
+
+let baked=false;
+let chosenColour="white";
+let packed=false;
+
+const colours=[
+"red","orange","yellow","green",
+"blue","purple","pink","aqua"
+];
+
+let desiredColour="";
+
+function newOrder(){
+ desiredColour=
+ colours[Math.floor(Math.random()*colours.length)];
+
+ document.getElementById("customerOrder").innerHTML=
+ "Customer: 'I'd like a <b>"+desiredColour+
+ "</b> cream cake please!'";
+}
+
+newOrder();
+
+function updateIngredients(){
+
+document.getElementById("ingredientsText").innerHTML=
+`Flour: ${ingredients.flour?"✅":"❌"} |
+ Eggs: ${ingredients.eggs?"✅":"❌"} |
+ Milk: ${ingredients.milk?"✅":"❌"}`;
+}
+
+function collect(item){
+ ingredients[item]=true;
+ updateIngredients();
+}
+
+function bakeCake(){
+
+if(!ingredients.flour ||
+ !ingredients.eggs ||
+ !ingredients.milk){
+ alert("Katie needs flour, eggs and milk first!");
+ return;
+}
+
+document.getElementById("ovenText").innerHTML=
+"⏳ Baking for 3 seconds...";
+
+setTimeout(()=>{
+ baked=true;
+ document.getElementById("ovenText").innerHTML=
+ "✅ Cake baked perfectly!";
+},3000);
+}
+
+function decorate(colour){
+
+if(!baked){
+ alert("Bake the cake first!");
+ return;
+}
+chosenColour=colour;
+document.getElementById("cream").style.background=
+colour;
+}
+
+function addSprinkles(){
+
+if(!baked) return;
+
+const area=document.getElementById("sprinkles");
+
+for(let i=0;i<25;i++){
+
+const s=document.createElement("div");
+s.className="sprinkle";
+s.style.left=
+(Math.random()*170+20)+"px";
+s.style.top=
+(Math.random()*60+25)+"px";
+
+const colours=
+["red","yellow","blue",
+"green","purple","pink"];
+
+s.style.background=
+colours[Math.floor(Math.random()*colours.length)];
+
+s.style.transform=
+"rotate("+(Math.random()*180)+"deg)";
+
+area.appendChild(s);
+}
+}
+
+function packCake(){
+
+if(!baked){
+ alert("Bake the cake first!");
+ return;
+}
+packed=true;
+document.getElementById("cake").classList.add("box");
+scoreCake();
+}
+
+function scoreCake(){
+
+let score=1;
+let feedback="";
+
+if(chosenColour===desiredColour){
+ score=5;
+ feedback=
+ "Perfect! This is exactly what I ordered!";
+}
+else{
+ score=
+ Math.floor(Math.random()*3)+2;
+
+ feedback=
+ "Tasty, but I asked for "+
+ desiredColour+" cream.";
+}
+
+let stars="";
+for(let i=0;i<score;i++){
+ stars+="⭐";
+}
+
+document.getElementById("review").innerHTML=
+`
+<h3>${stars}</h3>
+<p><b>${score}/5 Stars</b></p>
+<p>${feedback}</p>
+<button onclick="nextCustomer()">Next Customer</button>
+`;
+}
+
+function nextCustomer(){
+
+ingredients={
+flour:false,
+eggs:false,
+milk:false
+};
+
+baked=false;
+packed=false;
+chosenColour="white";
+
+document.getElementById("cream").style.background=
+"white";
+
+document.getElementById("sprinkles").innerHTML="";
+document.getElementById("cake").classList.remove("box");
+
+document.getElementById("ovenText").innerHTML=
+"Cake not baked yet.";
+
+updateIngredients();
+
+document.getElementById("review").innerHTML=
+"Waiting for customer review...";
+
+newOrder();
+}
+</script>
+
+</body>
+</html>
